@@ -1,0 +1,10 @@
+name: "sage-privacy-layer"
+version: "0.1.0"
+description: "YOLOv8 + ByteTrack pedestrian left/right counts with optional privacy strip blur; Sage/Waggle plugin."
+authors: "privacy-layer contributors"
+homepage: "https://github.com/waggle-sensor/sage-privacy-layer-app"
+keywords: "privacy,tracking,yolo,bytetrack,pedestrian,waggle"
+source:
+  architectures:
+    - "linux/amd64"
+    - "linux/arm64"

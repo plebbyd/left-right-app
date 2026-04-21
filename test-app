@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Local dry-run with pywaggle log dir (no real Beehive).
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYWAGGLE_LOG_DIR="${PYWAGGLE_LOG_DIR:-test-run}"
+# Example: RTSP with bounded run — adjust STREAM / limits.
+export MAX_FRAMES="${MAX_FRAMES:-300}"
+export MAX_SECONDS="${MAX_SECONDS:-120}"
+exec python3 main.py \
+  --stream "${STREAM:-}" \
+  --camera-fallback "${CAMERA_FALLBACK:-0}" \
+  --camera "${CAMERA:-left}" \
+  "$@"

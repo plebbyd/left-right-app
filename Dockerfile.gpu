@@ -1,0 +1,31 @@
+# GPU build (e.g. Thor / CUDA) — matches privacy-layer-main/Dockerfile pattern.
+FROM nvcr.io/nvidia/pytorch:25.08-py3
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    git \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN python -m pip install --upgrade pip setuptools wheel \
+ && python -m pip install --no-cache-dir -r requirements.txt
+
+RUN python - << 'PY'
+from ultralytics import YOLO
+for size in ("n", "s", "m"):
+    YOLO(f"yolov8{size}.pt")
+PY
+
+COPY . .
+
+ENTRYPOINT ["python", "main.py"]

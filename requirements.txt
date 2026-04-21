@@ -1,0 +1,23 @@
+# Sage / pywaggle (vision stack needs ffmpeg-python for waggle.data.vision)
+pywaggle[vision]>=0.56.3
+ffmpeg-python>=0.2.0
+
+numpy>=1.24,<3
+scipy>=1.11
+scikit-learn>=1.3
+pandas>=2.0
+
+opencv-python-headless>=4.8
+ultralytics>=8.3.0
+shapely>=2.0
+matplotlib>=3.8
+pillow>=10.0
+tqdm>=4.66
+psutil>=5.9
+sympy>=1.12
+recordtype>=1.3
+lapx>=0.5.2
+
+# Torch: use platform-appropriate wheels (CPU default from PyPI; for CUDA, set index in Dockerfile)
+torch
+torchvision
